@@ -645,15 +645,19 @@ public function getNextMonth(): Jalalian
 
 
 #### `checkDate($year, $month, $day, [$isJalali = true])`
+
+By default, the method validates the supplied year, month, and day as a Jalali date.
+Pass `false` as the fourth argument to validate them as a Gregorian date.
+The method does not infer the calendar from the year or convert between calendars.
+
 ```php
-// Check jalali date
-\Morilog\Jalali\CalendarUtils::checkDate(1391, 2, 30, true); // true
+// Both calendars allow day 7 of month 5.
+\Morilog\Jalali\CalendarUtils::checkDate(2016, 5, 7); // true (Jalali)
+\Morilog\Jalali\CalendarUtils::checkDate(2016, 5, 7, false); // true (Gregorian)
 
-// Check jalali date
-\Morilog\Jalali\CalendarUtils::checkDate(2016, 5, 7); // false
-
-// Check gregorian date
-\Morilog\Jalali\CalendarUtils::checkDate(2016, 5, 7, false); // true
+// Month 12 never has 31 days in the Jalali calendar.
+\Morilog\Jalali\CalendarUtils::checkDate(2016, 12, 31); // false (Jalali)
+\Morilog\Jalali\CalendarUtils::checkDate(2016, 12, 31, false); // true (Gregorian)
 ```
 ---
 #### `toJalali($gYear, $gMonth, $gDay)`
