@@ -38,6 +38,13 @@ final class JalalianTest extends TestCase
         $this->assertEquals($jDate->getDayOfYear(), 366);
     }
 
+    public function testSubYearsFromLeapDay()
+    {
+        $jDate = new Jalalian(1403, 12, 30);
+        $this->assertEquals('1402-12-29', $jDate->subYears(1)->format('Y-m-d'));
+        $this->assertEquals('1399-12-30', $jDate->subYears(4)->format('Y-m-d'));
+    }
+
     public function testModifiers()
     {
         $jDate = new Jalalian(1397, 1, 18);
