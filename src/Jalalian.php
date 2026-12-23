@@ -366,10 +366,17 @@ class Jalalian
     {
         Assertion::greaterOrEqualThan($years, 1);
 
+        $year = $this->getYear() - $years;
+        if (false === CalendarUtils::isLeapJalaliYear($year) && $this->getMonth() === 12 && $this->getDay() === 30) {
+            $day = 29;
+        } else {
+            $day = $this->getDay();
+        }
+
         return new static(
-            $this->getYear() - $years,
+            $year,
             $this->getMonth(),
-            $this->getDay(),
+            $day,
             $this->getHour(),
             $this->getMinute(),
             $this->getSecond(),
