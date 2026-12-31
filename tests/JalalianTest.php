@@ -104,6 +104,38 @@ final class JalalianTest extends TestCase
         $this->assertEquals('1397-12-24', $jDate->format('Y-m-d'));
     }
 
+    public function testFromDateTimeWithTimestampUsesDefaultTimezone()
+    {
+        $previousTimezone = date_default_timezone_get();
+        date_default_timezone_set('Asia/Tehran');
+
+        try {
+            // 2024-01-01 00:00:00 Asia/Tehran (2023-12-31 20:30:00 UTC)
+            $timestamp = 1704054600;
+
+            $this->assertEquals(
+                '1402-10-11 00:00:00',
+                Jalalian::fromDateTime($timestamp)->format('Y-m-d H:i:s')
+            );
+            $this->assertEquals(
+                'Asia/Tehran',
+                Jalalian::fromDateTime($timestamp)->getTimezone()->getName()
+            );
+            $this->assertEquals(
+                '1402-10-11 00:00:00',
+                Jalalian::forge($timestamp)->format('Y-m-d H:i:s')
+            );
+
+            // An explicit timezone still wins over the default one.
+            $this->assertEquals(
+                '1402-10-10 20:30:00',
+                Jalalian::fromDateTime($timestamp, new \DateTimeZone('UTC'))->format('Y-m-d H:i:s')
+            );
+        } finally {
+            date_default_timezone_set($previousTimezone);
+        }
+    }
+
     public function testMaximumYearFormatting()
     {
         $jDate = Jalalian::fromFormat('Y-m-d', '1800-12-01');
