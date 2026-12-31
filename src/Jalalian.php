@@ -120,6 +120,12 @@ class Jalalian
     public static function fromDateTime($dateTime, ?\DateTimeZone $timeZone = null): Jalalian
     {
         if (is_numeric($dateTime)) {
+            // Carbon::createFromTimestamp() falls back to UTC when the
+            // timezone is null, unlike the string branch below which uses
+            // the default timezone. Resolve the default timezone first so
+            // both branches behave the same.
+            $timeZone = CalendarUtils::createTimeZone($timeZone);
+
             return static::fromCarbon(Carbon::createFromTimestamp($dateTime, $timeZone));
         }
 
