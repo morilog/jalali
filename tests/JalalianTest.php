@@ -38,6 +38,14 @@ final class JalalianTest extends TestCase
         $this->assertEquals($jDate->getDayOfYear(), 366);
     }
 
+    public function testSubMonthsAcrossYears()
+    {
+        $this->assertEquals('1402-11-15', (new Jalalian(1403, 12, 15))->subMonths(13)->format('Y-m-d'));
+        $this->assertEquals('1402-01-15', (new Jalalian(1403, 3, 15))->subMonths(14)->format('Y-m-d'));
+        $this->assertEquals('1402-12-29', (new Jalalian(1403, 12, 30))->subMonths(12)->format('Y-m-d'));
+        $this->assertEquals('1399-12-30', (new Jalalian(1403, 12, 30))->subMonths(48)->format('Y-m-d'));
+    }
+
     public function testModifiers()
     {
         $jDate = new Jalalian(1397, 1, 18);
