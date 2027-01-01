@@ -275,29 +275,26 @@ class Jalalian
     {
         Assertion::greaterOrEqualThan($months, 1);
 
-        $diff = ($this->getMonth() - $months);
+        $totalMonths = ($this->getYear() * 12 + $this->getMonth() - 1) - $months;
+        $year = intdiv($totalMonths, 12);
+        $month = $totalMonths % 12 + 1;
 
-        if ($diff >= 1) {
-            $day = $this->getDay();
-            $targetMonthDays = $this->getDaysOf($diff);
-            $targetDay = $day <= $targetMonthDays ? $day : $targetMonthDays;
-
-            return new static(
-                $this->getYear(),
-                $diff,
-                $targetDay,
-                $this->getHour(),
-                $this->getMinute(),
-                $this->getSecond(),
-                $this->getTimezone()
-            );
+        if ($month === 12) {
+            $targetMonthDays = CalendarUtils::isLeapJalaliYear($year) ? 30 : 29;
+        } else {
+            $targetMonthDays = $this->getDaysOf($month);
         }
+        $day = min($this->getDay(), $targetMonthDays);
 
-        $years = abs((int)($diff / 12));
-        $date = $years > 0 ? $this->subYears($years) : clone $this;
-        $diff = 12 - abs($diff % 12) - $date->getMonth();
-
-        return $diff > 0 ? $date->subYears(1)->addMonths($diff) : $date->subYears(1);
+        return new static(
+            $year,
+            $month,
+            $day,
+            $this->getHour(),
+            $this->getMinute(),
+            $this->getSecond(),
+            $this->getTimezone()
+        );
     }
 
     /**
