@@ -279,9 +279,11 @@ class Jalalian
         $year = intdiv($totalMonths, 12);
         $month = $totalMonths % 12 + 1;
 
-        $targetMonthDays = $month === 12
-            ? (CalendarUtils::isLeapJalaliYear($year) ? 30 : 29)
-            : $this->getDaysOf($month);
+        if ($month === 12) {
+            $targetMonthDays = CalendarUtils::isLeapJalaliYear($year) ? 30 : 29;
+        } else {
+            $targetMonthDays = $this->getDaysOf($month);
+        }
         $day = min($this->getDay(), $targetMonthDays);
 
         return new static(
